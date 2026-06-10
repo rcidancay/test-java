@@ -1,0 +1,18 @@
+services:
+  prices-api:
+    build:
+      context: .
+      dockerfile: src/apps/prices-api/Dockerfile
+    image: rcid/prices-api:latest
+    container_name: prices-api
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+
+

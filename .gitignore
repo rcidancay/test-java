@@ -28,5 +28,9 @@ bin/
 ### VS Code ###
 .vscode/
 
+**/target/
+.agents/
+
 ### Mac OS ###
 .DS_Store
+
