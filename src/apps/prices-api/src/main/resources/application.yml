@@ -6,11 +6,17 @@ spring:
     driverClassName: org.h2.Driver
     username: sa
     password:
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+      max-lifetime: 1200000
   h2:
     console:
       enabled: true
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
+    open-in-view: false
     defer-datasource-initialization: true
     hibernate:
       ddl-auto: create-drop
@@ -24,4 +30,5 @@ spring:
 
 logging:
   level:
+    root: INFO
     com.rcid.test: DEBUG
