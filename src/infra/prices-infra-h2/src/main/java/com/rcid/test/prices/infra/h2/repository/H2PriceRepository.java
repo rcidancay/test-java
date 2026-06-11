@@ -13,15 +13,12 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class H2PriceRepository implements PriceRepository {
 
-    private final SpringDataPriceRepository repository;
+    private final SpringDataPriceRepository springDataPriceRepository;
     private final PriceMapper mapper;
 
     @Override
     public Optional<Price> findApplicablePrice(LocalDateTime applicationDate, Long productId, Long brandId) {
-        return repository.findApplicablePrices(applicationDate, productId, brandId)
-                .stream()
-                .findFirst()
+        return springDataPriceRepository.findFirstApplicablePrice(applicationDate, productId, brandId)
                 .map(mapper::toDomain);
     }
 }
-

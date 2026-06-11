@@ -7,16 +7,17 @@ import org.springframework.stereotype.Component;
 public class PriceApiMapper {
 
     public PriceResponse toResponse(Price price) {
-        if (price == null) return null;
-        return PriceResponse.builder()
-                .productId(price.getProductId())
-                .brandId(price.getBrandId())
-                .priceList(price.getPriceList())
-                .startDate(price.getStartDate())
-                .endDate(price.getEndDate())
-                .price(price.getPrice())
-                .currency(price.getCurr())
-                .build();
+        if (price == null) {
+            return null;
+        }
+        return new PriceResponse(
+                price.getProductId(),
+                price.getBrandId(),
+                price.getPriceList(),
+                price.getStartDate(),
+                price.getEndDate(),
+                price.getPrice(),
+                price.getCurr()
+        );
     }
 }
-

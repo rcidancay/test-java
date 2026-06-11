@@ -7,16 +7,16 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface SpringDataPriceRepository extends JpaRepository<PriceEntity, Long> {
 
-    @Query("SELECT p FROM PriceEntity p WHERE p.brandId = :brandId AND p.productId = :productId " +
+    @Query(value = "SELECT p FROM PriceEntity p WHERE p.brandId = :brandId AND p.productId = :productId " +
            "AND p.startDate <= :applicationDate AND p.endDate >= :applicationDate " +
-           "ORDER BY p.priority DESC")
-    List<PriceEntity> findApplicablePrices(@Param("applicationDate") LocalDateTime applicationDate,
-                                           @Param("productId") Long productId,
-                                           @Param("brandId") Long brandId);
+           "ORDER BY p.priority DESC LIMIT 1")
+    Optional<PriceEntity> findFirstApplicablePrice(
+            @Param("applicationDate") LocalDateTime applicationDate,
+            @Param("productId") Long productId,
+            @Param("brandId") Long brandId);
 }
-

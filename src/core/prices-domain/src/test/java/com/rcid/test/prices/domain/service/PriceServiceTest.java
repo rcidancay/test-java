@@ -55,7 +55,7 @@ class PriceServiceTest {
 
         verify(priceRepository).findApplicablePrice(now, productId, brandId);
         verify(eventBus).publish(argThat(event ->
-            "PRICE_CONSULTED".equals(event.getType()) && event.getPayload().equals(mockPrice)
+            "PRICE_CONSULTED".equals(event.getType()) && mockPrice.equals(event.getPayload())
         ));
     }
 
@@ -81,6 +81,24 @@ class PriceServiceTest {
             "PRICE_CONSULTED".equals(event.getType()) && event.getPayload() == null
         ));
     }
+
+    @Test
+    @DisplayName("Should handle repository exception gracefully")
+    void shouldHandleRepositoryException() {
+        // Given
+        LocalDateTime now = LocalDateTime.now();
+        Long productId = 35455L;
+        Long brandId = 1L;
+
+        when(priceRepository.findApplicablePrice(any(), any(), any()))
+                .thenThrow(new RuntimeException("Database error"));
+
+        // When / Then
+        org.junit.jupiter.api.Assertions.assertThrows(RuntimeException.class, () ->
+            priceService.getPrice(now, productId, brandId)
+        );
+
+        // Verificamos que NO se publique evento si hay error (dependiendo de la lógica deseada)
+        verify(eventBus, never()).publish(any());
+    }
 }
-
-

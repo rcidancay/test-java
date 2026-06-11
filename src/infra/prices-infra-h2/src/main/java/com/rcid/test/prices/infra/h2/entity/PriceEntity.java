@@ -10,7 +10,9 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "PRICES")
+@Table(name = "PRICES", indexes = {
+    @Index(name = "idx_price_search", columnList = "product_id, brand_id, start_date, end_date")
+})
 @Data
 @Builder
 @NoArgsConstructor
@@ -45,4 +47,3 @@ public class PriceEntity {
     @Column(name = "CURR")
     private String curr;
 }
-
