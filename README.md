@@ -33,7 +33,15 @@ La arquitectura sigue el patrón de **Puertos y Adaptadores**, estructurada en u
 
 Para garantizar la calidad y mantenibilidad, el proyecto sigue estos estándares:
 
-- **Conventional Commits**: Los mensajes de commit siguen el estándar (feat, fix, docs, refactor, test, chore).
+- **Conventional Commits**: Los mensajes de commit siguen el estándar con los siguientes tipos:
+  - `feat`: nueva funcionalidad
+  - `fix`: corrección de errores
+  - `perf`: mejoras de rendimiento
+  - `refactor`: cambios que no añaden funcionalidad ni corrigen errores
+  - `test`: añadir o corregir tests
+  - `docs`: cambios en documentación
+  - `config`: cambios en ficheros de configuración
+  - `chore`: tareas de mantenimiento (dependencias, build, etc.)
 - **Semantic Versioning (SemVer)**: Gestión de versiones siguiendo el esquema MAJOR.MINOR.PATCH.
 - **Keep a Changelog**: Se mantiene un archivo [CHANGELOG.md](./CHANGELOG.md) para registrar la evolución del proyecto.
 - **Maven Dependency Management**: Todas las versiones de dependencias se gestionan de forma centralizada en el POM raíz para evitar conflictos de librerías.
