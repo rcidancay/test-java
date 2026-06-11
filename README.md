@@ -1,42 +1,57 @@
 # Prices API Monorepo
 
-Este proyecto es una implementación de una API para consultar precios de productos, aplicando lógica de prioridad basada en rangos de fechas y publicando eventos de dominio ante cada consulta.
+Este proyecto es una implementación de una API REST para la consulta de precios de productos utilizando **Arquitectura Hexagonal** y **Dominio Dirigido (DDD)**.
 
-## Arquitectura
+## 🚀 Tecnologías y Herramientas
 
-Se ha implementado siguiendo los principios de **Arquitectura Hexagonal** (Puertos y Adaptadores), garantizando que la lógica de negocio sea independiente de los frameworks y detalles de infraestructura.
+- **Java 21 (LTS)**: Uso de Records, Sealed Classes y mejoras de rendimiento.
+- **Spring Boot 3.2.5**: Framework base para la aplicación.
+- **Spring Data JPA**: Abstracción de persistencia.
+- **H2 Database**: Base de datos SQL en memoria para agilidad en desarrollo y tests.
+- **Arquitectura Hexagonal**: Separación estricta entre dominio, puertos y adaptadores.
+- **Lombok**: Reducción de código boilerplate.
+- **JUnit 5 & Mockito & AssertJ**: Stack completo de testing.
+- **SpringDoc OpenAPI (Swagger)**: Documentación interactiva de la API.
+- **Docker & Docker Compose**: Contenerización y orquestación.
 
-### Estructura de Módulos
+## 🏗️ Arquitectura y Diseño
 
-El proyecto está organizado como un monorepositorio Maven con la siguiente estructura:
+La arquitectura sigue el patrón de **Puertos y Adaptadores**, estructurada en un monorepositorio Maven:
 
-#### 📂 `core/` (El dominio)
-Contiene la lógica de negocio pura y las definiciones de interfaces (puertos).
-- **`core-events`**: Módulo transversal que define la base para eventos de dominio (`DomainEvent`) y el despacho de los mismos (`EventBus`).
-- **`prices-domain`**: Contiene la lógica de precios. Define la entidad de dominio `Price`, el puerto de repositorio y el servicio que aplica la lógica de prioridad.
+### Módulos Principales
 
-#### 📂 `infra/` (Los adaptadores de salida)
-Implementaciones técnicas de los puertos definidos en el core.
-- **`prices-infra-h2`**: Persistencia utilizando Spring Data JPA con una base de datos **H2** en memoria. Incluye la lógica de consulta SQL/JPQL para filtrar por fecha y prioridad.
-- **`event-infra-memory`**: Implementación sencilla del `EventBus` para manejar eventos en memoria.
+- **📂 `src/core/`**: El núcleo de la aplicación.
+    - **`prices-domain`**: Contiene la lógica de negocio pura. Las reglas de prioridad y filtrado de fechas residen aquí, totalmente aisladas de frameworks externos.
+    - **`core-events`**: Abstracción para el manejo de eventos de dominio, permitiendo una comunicación desacoplada.
+- **📂 `src/infra/`**: Implementaciones técnicas (Adaptadores de Salida).
+    - **`prices-infra-h2`**: Persistencia optimizada. Incluye **índices compuestos** para búsquedas eficientes y consultas JPQL que limitan los resultados en base de datos (`LIMIT 1`).
+    - **`event-infra-memory`**: Implementación ligera del bus de eventos en memoria.
+- **📂 `src/apps/`**: Puntos de entrada (Adaptadores de Entrada).
+    - **`prices-api`**: Exposición REST organizada por **funcionalidad** (`package-by-feature`). Utiliza **Java Records** para las respuestas (DTOs) garantizando inmutabilidad y eficiencia.
 
-#### 📂 `apps/` (Los adaptadores de entrada)
-Puntos de entrada a la aplicación.
-- **`prices-api`**: Aplicación **Spring Boot 3.2.5** que expone la API REST. Los componentes están organizados por **funcionalidad** (`package-by-feature`), encapsulando controladores, mappers y DTOs bajo el paquete `price`.
+## 🛠️ Estándares de Desarrollo y Versionado
 
-## Tecnologías Utilizadas
+Para garantizar la calidad y mantenibilidad, el proyecto sigue estos estándares:
 
-- **Java 21**
-- **Spring Boot 3.2.5**
-- **Spring Data JPA**
-- **H2 Database** (En memoria)
-- **Lombok**
-- **Maven**
+- **Conventional Commits**: Los mensajes de commit siguen el estándar (feat, fix, docs, refactor, test, chore).
+- **Semantic Versioning (SemVer)**: Gestión de versiones siguiendo el esquema MAJOR.MINOR.PATCH.
+- **Keep a Changelog**: Se mantiene un archivo [CHANGELOG.md](./CHANGELOG.md) para registrar la evolución del proyecto.
+- **Maven Dependency Management**: Todas las versiones de dependencias se gestionan de forma centralizada en el POM raíz para evitar conflictos de librerías.
 
-## Ejecución y Pruebas
+## 📈 Optimizaciones Realizadas
 
-### Construcción del proyecto
-Para compilar y pasar los tests de todos los módulos:
+- **Eficiencia en Consultas**: Se han añadido índices en `product_id`, `brand_id`, `start_date` y `end_date`. La consulta de búsqueda utiliza `LIMIT 1` a nivel SQL para minimizar la transferencia de datos.
+- **Inmutabilidad**: Uso de `Records` para DTOs y `Value Objects` en el dominio.
+- **Escalabilidad**: El diseño permite cambiar fácilmente el motor de base de datos o el bus de eventos simplemente añadiendo un nuevo adaptador.
+
+## 🛠️ Guía de Inicio Rápido
+
+### Requisitos Previos
+- JDK 21+
+- Git
+
+### Construcción e Instalación
+El proyecto utiliza **Maven Wrapper** para ser autocontenido:
 ```bash
 ./mvnw clean install
 ```
